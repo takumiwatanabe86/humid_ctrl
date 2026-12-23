@@ -11,6 +11,7 @@ from std_msgs.msg import Float32
 class HumidityPredictor(Node):
     def __init__(self):
         super().__init__('humidity_predictor')
+        self.humidity_history = []
         self.subscription = self.create_subscription(
             Float32,
             '/humidity',
