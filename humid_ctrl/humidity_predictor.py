@@ -18,6 +18,10 @@ class HumidityPredictor(Node):
             10
         )
 
+    def humidity_callback(self, msg):
+        humidity = msg.data
+        self.get_logger().info(f'現在の湿度: {humidity:.1f}%')
+
 
 def main(args=None):
     rclpy.init(args=args)
