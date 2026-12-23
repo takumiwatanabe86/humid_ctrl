@@ -28,6 +28,13 @@ class HumidityPredictor(Node):
         self.humidity_history.append(humidity)
         self.time_history.append(current_time)
 
+        if len(self.humidity_history) >= 2:
+            humidity_change = self.humidity_history[-1] - self.humidity_history[-2]
+            time_change = self.time_history[-1] - self.time_history[-2]
+
+            rate = humidity_change / time_change * 60
+            self.get_logger().info(f'湿度の変化速度: {rate:.2f}%/分')
+
         self.get_logger().info(f'現在の湿度: {humidity:.1f}%')
 
 
