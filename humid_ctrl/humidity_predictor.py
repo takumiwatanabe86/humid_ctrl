@@ -38,6 +38,13 @@ class HumidityPredictor(Node):
             predicted_humidity = humidity + rate * 5
             self.get_logger().info(f'5分後の予測湿度: {predicted_humidity:.1f}%')
 
+            if predicted_humidity < 40.0:
+                self.get_logger().info('判定: 乾燥する可能性あり')
+                self.get_logger().info('加湿指令: ON')
+            else:
+                self.get_logger().info('判定: 湿度は十分')
+                self.get_logger().info('加湿指令: OFF')
+
         self.get_logger().info(f'現在の湿度: {humidity:.1f}%')
 
 
