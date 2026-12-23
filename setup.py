@@ -13,10 +13,10 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='w_takumi',
+    maintainer='Takumi Watanabe',
     maintainer_email='dottokomu228@gmail.com',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='湿度の将来予測に基づいて加湿を制御するROS 2パッケージ',
+    license='BSD-3-Clause',
     extras_require={
         'test': [
             'pytest',
@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'humidity_predictor = humid_ctrl.humidity_predictor:main',
         ],
     },
 )
