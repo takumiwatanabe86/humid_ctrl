@@ -21,6 +21,8 @@ class HumidityPredictor(Node):
 
     def humidity_callback(self, msg):
         humidity = msg.data
+        self.humidity_history.append(humidity)
+
         self.get_logger().info(f'現在の湿度: {humidity:.1f}%')
 
 
