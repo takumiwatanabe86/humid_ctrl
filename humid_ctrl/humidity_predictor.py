@@ -35,6 +35,9 @@ class HumidityPredictor(Node):
             rate = humidity_change / time_change * 60
             self.get_logger().info(f'湿度の変化速度: {rate:.2f}%/分')
 
+            predicted_humidity = humidity + rate * 5
+            self.get_logger().info(f'5分後の予測湿度: {predicted_humidity:.1f}%')
+
         self.get_logger().info(f'現在の湿度: {humidity:.1f}%')
 
 
