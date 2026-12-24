@@ -3,7 +3,7 @@
 <package format="3">
   <name>humid_ctrl</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>湿度の将来予測に基づいて加湿を制御するROS 2パッケージ</description>
   <maintainer email="dottokomu228@gmail.com">Takumi Watanabe</maintainer>
   <license>BSD-3-Clause</license>
 
