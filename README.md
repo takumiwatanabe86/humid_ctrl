@@ -75,6 +75,17 @@ ros2 topic echo /humidifier_command
 
 予測湿度が40%未満になる場合は `true`、それ以外の場合は `false` が出力されます。
 
+### 4. 加湿ONの動作確認
+
+湿度が低下している場合の動作を確認できます。
+
+別のターミナルで、以下のコマンドを順番に実行します。
+
+```bash
+ros2 topic pub /humidity std_msgs/msg/Float32 "{data: 40.5}" --once
+sleep 5
+ros2 topic pub /humidity std_msgs/msg/Float32 "{data: 40.4}" --once
+
 ## ライセンス
 
 BSD 3-Clause License
