@@ -6,7 +6,7 @@
 import rclpy
 import time
 from rclpy.node import Node
-from std_msgs.msg import Float32
+from std_msgs.msg import Float32, Bool
 
 
 class HumidityPredictor(Node):
@@ -18,6 +18,11 @@ class HumidityPredictor(Node):
             Float32,
             '/humidity',
             self.humidity_callback,
+            10
+        )
+        self.publisher = self.create_publisher(
+            Bool,
+            '/humidifier_command',
             10
         )
 
@@ -40,10 +45,16 @@ class HumidityPredictor(Node):
 
             if predicted_humidity < 40.0:
                 self.get_logger().info('判定: 乾燥する可能性あり')
+                command = True
                 self.get_logger().info('加湿指令: ON')
             else:
                 self.get_logger().info('判定: 湿度は十分')
+                command = False
                 self.get_logger().info('加湿指令: OFF')
+
+            msg = Bool()
+            msg.data = command
+            self.publisher.publish(msg)
 
         self.get_logger().info(f'現在の湿度: {humidity:.1f}%')
 
