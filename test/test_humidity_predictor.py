@@ -37,7 +37,7 @@ from rclpy.node import Node
 from std_msgs.msg import Bool, Float32
 
 
-def test_humidity_predictor_publishes_on():
+def test_humidity_predictor_publishes_on_and_off():
     rclpy.init()
 
     predictor = HumidityPredictor()
@@ -89,6 +89,17 @@ def test_humidity_predictor_publishes_on():
             assert time.monotonic() < timeout
 
         assert received_commands[-1] is True
+
+        third = Float32()
+        third.data = 50.0
+        humidity_publisher.publish(third)
+
+        timeout = time.monotonic() + 3.0
+        while len(received_commands) < 2:
+            executor.spin_once(timeout_sec=0.1)
+            assert time.monotonic() < timeout
+
+        assert received_commands[-1] is False
 
     finally:
         executor.remove_node(predictor)
