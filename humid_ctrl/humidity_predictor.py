@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Takumi Watanabe
+# BSD 3-Clause License
 # SPDX-FileCopyrightText: 2026 Takumi Watanabe
 # SPDX-License-Identifier: BSD-3-Clause
 
+import time
 
 import rclpy
-import time
 from rclpy.node import Node
-from std_msgs.msg import Float32, Bool
+from std_msgs.msg import Bool, Float32
 
 
 class HumidityPredictor(Node):

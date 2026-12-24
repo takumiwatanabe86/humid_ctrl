@@ -1,3 +1,8 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Takumi Watanabe
+# SPDX-FileCopyrightText: 2026 Takumi Watanabe
+# SPDX-License-Identifier: BSD-3-Clause
+
 from setuptools import find_packages, setup
 
 package_name = 'humid_ctrl'
