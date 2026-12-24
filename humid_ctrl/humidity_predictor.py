@@ -12,6 +12,7 @@ from std_msgs.msg import Bool, Float32
 
 
 class HumidityPredictor(Node):
+
     def __init__(self):
         super().__init__('humidity_predictor')
         self.humidity_history = []
